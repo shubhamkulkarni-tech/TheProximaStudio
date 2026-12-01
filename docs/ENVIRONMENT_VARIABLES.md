@@ -14,7 +14,7 @@ Environment variables store configuration and sensitive credentials outside sour
 
 
 
-\- NODE\_ENV: Application environment.
+- NODE_ENV: Application environment.
 
 
 
@@ -22,11 +22,11 @@ Environment variables store configuration and sensitive credentials outside sour
 
 
 
-\- NEXT\_PUBLIC\_APP\_NAME: Public application name.
+- NEXT_PUBLIC_APP_NAME: Public application name.
 
-\- NEXT\_PUBLIC\_APP\_URL: Public website URL.
+- NEXT_PUBLIC_APP_URL: Public website URL.
 
-\- NEXT\_PUBLIC\_API\_URL: Backend API URL.
+- NEXT_PUBLIC_API_URL: Backend API URL.
 
 
 
@@ -34,35 +34,35 @@ Environment variables store configuration and sensitive credentials outside sour
 
 
 
-\- NODE\_ENV: Application environment.
+- NODE_ENV: Application environment.
 
-\- PORT: Backend server port.
+- PORT: Backend server port.
 
-\- CLIENT\_URL: Allowed frontend origin.
+- CLIENT_URL: Allowed frontend origin.
 
-\- MONGODB\_URI: MongoDB connection string.
+- MONGODB_URI: MongoDB connection string.
 
-\- JWT\_SECRET: Authentication signing secret.
+- JWT_SECRET: Authentication signing secret.
 
-\- JWT\_EXPIRES\_IN: Token expiration.
+- JWT_EXPIRES_IN: Token expiration.
 
-\- AWS\_REGION: AWS region.
+- AWS_REGION: AWS region.
 
-\- AWS\_S3\_BUCKET: S3 bucket name.
+- AWS_S3_BUCKET: S3 bucket name.
 
-\- AWS\_ACCESS\_KEY\_ID: AWS access key.
+- AWS_ACCESS_KEY_ID: AWS access key.
 
-\- AWS\_SECRET\_ACCESS\_KEY: AWS secret key.
+- AWS_SECRET_ACCESS_KEY: AWS secret key.
 
-\- SMTP\_HOST: Email server hostname.
+- SMTP_HOST: Email server hostname.
 
-\- SMTP\_PORT: Email server port.
+- SMTP_PORT: Email server port.
 
-\- SMTP\_USER: Email account username.
+- SMTP_USER: Email account username.
 
-\- SMTP\_PASSWORD: Email account password.
+- SMTP_PASSWORD: Email account password.
 
-\- SMTP\_FROM: Sender email address.
+- SMTP_FROM: Sender email address.
 
 
 
@@ -70,14 +70,15 @@ Environment variables store configuration and sensitive credentials outside sour
 
 
 
-\- Never commit actual .env files.
+- Never commit actual .env files.
 
-\- Keep credentials out of source code.
+- Keep credentials out of source code.
 
-\- Use strong, unique secrets.
+- Use strong, unique secrets.
 
-\- Share credentials only through secure channels.
+- Share credentials only through secure channels.
 
-\- Use .env.example files as configuration templates.
+- Use .env.example files as configuration templates.
+
 
 

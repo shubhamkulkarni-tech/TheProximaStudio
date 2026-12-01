@@ -14,7 +14,7 @@ The Proxima Studio
 
 
 
-Independent Creative \& Technology Studio
+Independent Creative & Technology Studio
 
 
 
@@ -30,17 +30,17 @@ Build a premium digital presence for The Proxima Studio, showcasing its services
 
 
 
-\- Pune and Maharashtra
+- Pune and Maharashtra
 
-\- Major Indian cities
+- Major Indian cities
 
-\- United States
+- United States
 
-\- United Kingdom
+- United Kingdom
 
-\- United Arab Emirates
+- United Arab Emirates
 
-\- Australia
+- Australia
 
 
 
@@ -48,17 +48,17 @@ Build a premium digital presence for The Proxima Studio, showcasing its services
 
 
 
-\- Home
+- Home
 
-\- Work / Portfolio
+- Work / Portfolio
 
-\- Services
+- Services
 
-\- Studio
+- Studio
 
-\- Insights
+- Insights
 
-\- Contact
+- Contact
 
 
 
@@ -66,15 +66,15 @@ Build a premium digital presence for The Proxima Studio, showcasing its services
 
 
 
-\- Portfolio management
+- Portfolio management
 
-\- Services management
+- Services management
 
-\- Article and insights management
+- Article and insights management
 
-\- Client inquiry management
+- Client inquiry management
 
-\- Media management
+- Media management
 
 
 
@@ -82,7 +82,7 @@ Build a premium digital presence for The Proxima Studio, showcasing its services
 
 
 
-Editorial Ã— Experimental
+Editorial × Experimental
 
 
 
@@ -90,15 +90,15 @@ Editorial Ã— Experimental
 
 
 
-\- Obsidian Ink: #171B24
+- Obsidian Ink: #171B24
 
-\- Studio Ivory: #F3F0E8
+- Studio Ivory: #F3F0E8
 
-\- Digital Cobalt: #3157E8
+- Digital Cobalt: #3157E8
 
-\- Creative Orange: #F07845
+- Creative Orange: #F07845
 
-\- Slate Grey: #737987
+- Slate Grey: #737987
 
 
 
@@ -107,5 +107,7 @@ Editorial Ã— Experimental
 
 
 Foundation and infrastructure setup.
+
+
 
 
