@@ -1,0 +1,25 @@
+{
+  "name": "the-proxima-studio",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev:client": "npm run dev --workspace=@proxima/client",
+    "dev:server": "npm run dev --workspace=@proxima/server",
+    "dev:admin": "npm run dev --workspace=@proxima/admin"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "private": "true",
+  "workspaces": [
+    "client",
+    "server",
+    "admin"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
