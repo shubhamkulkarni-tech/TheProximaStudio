@@ -9,7 +9,7 @@ async function testEmailDelivery() {
     });
 
     const { sendContactEmail } = await import(
-      "./services/emailService"
+      "./services/emailService.js"
     );
 
     const result = await sendContactEmail({
