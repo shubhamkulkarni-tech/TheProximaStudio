@@ -417,7 +417,7 @@ export default function Hero() {
             }}
           >
             <Image
-              src="/TheProximaStudioLogo.png"
+              src="/TheProximaStudioWhite.png"
               alt="The Proxima Studio"
               width={1500}
               height={1500}

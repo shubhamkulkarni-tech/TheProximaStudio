@@ -82,7 +82,7 @@ export default function Navbar() {
           className="relative z-[60] flex shrink-0 items-center gap-4"
         >
           <Image
-            src="/TheProximaStudioLogo.png"
+            src="/TheProximaStudioWhite.png"
             alt="Proxima logo"
             width={96}
             height={96}

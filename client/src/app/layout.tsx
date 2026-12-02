@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "The Proxima Studio — Independent Creative & Technology Studio",
+    default: "The Proxima Studio",
     template: "%s | The Proxima Studio",
   },
   description:

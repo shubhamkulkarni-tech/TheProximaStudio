@@ -63,7 +63,7 @@ export default function Footer() {
           <div>
             <a href="#" className="inline-flex items-center gap-4">
               <Image
-                src="/TheProximaStudioLogo.png"
+                src="/TheProximaStudioWhite.png"
                 alt="The Proxima Studio"
                 width={64}
                 height={64}
