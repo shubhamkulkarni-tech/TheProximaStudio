@@ -1,47 +1,91 @@
-# Dependencies
+
+# ==========================================
+# DEPENDENCIES
+# ==========================================
+# Local backups
+client-backup/
 node_modules/
 **/node_modules/
 
-# Environment variables and secrets
+# ==========================================
+# ENVIRONMENT VARIABLES & SECRETS
+# ==========================================
+
 .env
 .env.*
 !.env.example
 !.env.*.example
 
-# Build outputs
+# Private credentials and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+
+# ==========================================
+# BUILD OUTPUTS
+# ==========================================
+
 .next/
 out/
 dist/
 build/
 coverage/
 
-# Logs
+# ==========================================
+# LOGS
+# ==========================================
+
 logs/
 *.log
 npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
 
-# Cache
+# ==========================================
+# CACHE
+# ==========================================
+
 .cache/
 .turbo/
+.eslintcache/
 
-# OS files
+# ==========================================
+# OS FILES
+# ==========================================
+
 .DS_Store
 Thumbs.db
 Desktop.ini
 
+# ==========================================
 # IDE
+# ==========================================
+
 .vscode/*
 !.vscode/extensions.json
-.idea/
 
-# Temporary files
+.idea/
+*.swp
+*.swo
+
+# ==========================================
+# TEMPORARY FILES
+# ==========================================
+
 *.tmp
 *.temp
 
-# Runtime
+# ==========================================
+# RUNTIME
+# ==========================================
+
 *.pid
 *.seed
 
-# Local certificates
-*.pem
-*.key
+# ==========================================
+# DEPLOYMENT
+# ==========================================
+
+.vercel/
+.netlify/
