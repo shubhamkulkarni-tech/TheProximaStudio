@@ -1,474 +1,423 @@
-﻿"use client";
+﻿
+"use client";
 
-import { useRef } from "react";
 import Image from "next/image";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
+import { useEffect, useState } from "react";
 import {
+  AnimatePresence,
   motion,
-  useMotionValue,
   useReducedMotion,
-  useSpring,
-  useTransform,
 } from "framer-motion";
-import type { PointerEvent } from "react";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+const slides = [
+  {
+    number: "01",
+    category: "AUTOMATION",
+    title: "Workflows that work smarter.",
+    image: "/hero/automation.png",
+  },
+  {
+    number: "02",
+    category: "DEVELOPMENT",
+    title: "Digital products, built with purpose.",
+    image: "/hero/development.png",
+  },
+  {
+    number: "03",
+    category: "CLOUD & INFRASTRUCTURE",
+    title: "Infrastructure built for what’s next.",
+    image: "/hero/cloud-infrastructure.png",
+  },
+  {
+    number: "04",
+    category: "BRANDING & IDENTITY",
+    title: "Identities made to stand apart.",
+    image: "/hero/brand-identity.png",
+  },
+  {
+    number: "05",
+    category: "AI SOLUTIONS",
+    title: "Intelligence with real-world impact.",
+    image: "/hero/ai-solutions.png",
+  },
+  {
+    number: "06",
+    category: "DIGITAL EXPERIENCES",
+    title: "Experiences people remember.",
+    image: "/hero/digital-experiences.png",
+  },
+];
+
+const slideDuration = 4800;
+const easeOut = [0.22, 1, 0.36, 1] as const;
 
 export default function Hero() {
+  const [activeIndex, setActiveIndex] = useState(0);
   const reduceMotion = useReducedMotion();
-  const heroRef = useRef<HTMLElement>(null);
 
-  useGSAP(
-    () => {
-      if (reduceMotion) return;
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setActiveIndex((current) => (current + 1) % slides.length);
+    }, slideDuration);
 
-      const timeline = gsap.timeline({
-        defaults: { ease: "power4.out" },
-      });
+    return () => window.clearInterval(interval);
+  }, []);
 
-      timeline.fromTo(
-        ".hero-eyebrow",
-        { opacity: 0, x: -20 },
-        { opacity: 1, x: 0, duration: 0.7 }
-      );
-
-      timeline.fromTo(
-        ".hero-reveal-line",
-        { yPercent: 110, opacity: 0, filter: "blur(8px)" },
-        {
-          yPercent: 0,
-          opacity: 1,
-          filter: "blur(0px)",
-          duration: 1.15,
-          stagger: 0.15,
-        },
-        "-=0.3"
-      );
-
-      timeline.fromTo(
-        ".hero-description, .hero-services",
-        { opacity: 0, y: 18 },
-        { opacity: 1, y: 0, duration: 0.75, stagger: 0.12 },
-        "-=0.5"
-      );
-
-      timeline.fromTo(
-        ".hero-cta",
-        { opacity: 0 },
-        { opacity: 1, duration: 0.65 },
-        "-=0.35"
-      );
-
-      timeline.fromTo(
-        ".hero-visual-inner",
-        { opacity: 0, scale: 0.92, rotate: -3 },
-        {
-          opacity: 1,
-          scale: 1,
-          rotate: 0,
-          duration: 1.4,
-          ease: "expo.out",
-        },
-        "-=1.3"
-      );
-
-      gsap.to(".hero-visual-inner", {
-        y: 28,
-        ease: "none",
-        scrollTrigger: {
-          trigger: heroRef.current,
-          start: "top top",
-          end: "bottom top",
-          scrub: 1,
-        },
-      });
-    },
-    { scope: heroRef, dependencies: [reduceMotion] }
-  );
-
-  // Pointer-based artwork movement
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-
-  const smoothX = useSpring(mouseX, {
-    stiffness: 65,
-    damping: 20,
-    mass: 0.7,
-  });
-
-  const smoothY = useSpring(mouseY, {
-    stiffness: 65,
-    damping: 20,
-    mass: 0.7,
-  });
-
-  const ringX = useTransform(smoothX, (v) => v * 0.3);
-  const ringY = useTransform(smoothY, (v) => v * 0.3);
-
-  const shapeX = useTransform(smoothX, (v) => v * 0.7);
-  const shapeY = useTransform(smoothY, (v) => v * 0.7);
-
-  const coreX = useTransform(smoothX, (v) => v * -0.35);
-  const coreY = useTransform(smoothY, (v) => v * -0.35);
-
-  const tiltX = useTransform(smoothY, (v) => v * -0.35);
-  const tiltY = useTransform(smoothX, (v) => v * 0.35);
-
-  function handlePointerMove(event: PointerEvent<HTMLDivElement>) {
-    if (reduceMotion || event.pointerType !== "mouse") return;
-
-    const bounds = event.currentTarget.getBoundingClientRect();
-
-    mouseX.set(
-      ((event.clientX - bounds.left) / bounds.width - 0.5) * 24
-    );
-
-    mouseY.set(
-      ((event.clientY - bounds.top) / bounds.height - 0.5) * 24
-    );
-  }
-
-  function resetPointer() {
-    mouseX.set(0);
-    mouseY.set(0);
-  }
+  const activeSlide = slides[activeIndex];
 
   return (
     <section
-      ref={heroRef}
-      className="relative isolate grid min-h-[620px] grid-cols-1 items-center gap-8 overflow-hidden px-6 pt-8 pb-12 sm:px-10 sm:pt-10 sm:pb-14 lg:min-h-[min(700px,calc(100svh-80px))] lg:grid-cols-[1.08fr_0.92fr] lg:gap-6 lg:px-12 lg:py-10"
+      id="home"
+      className="relative isolate overflow-hidden bg-[#F3F0E8] text-[#171B24]"
     >
-      {/* MINIMAL PREMIUM BACKGROUND */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10"
-        style={{
-          backgroundImage: `
-            radial-gradient(ellipse at 78% 42%, rgba(49,87,232,0.09), transparent 38%),
-            radial-gradient(ellipse at 90% 82%, rgba(240,120,69,0.065), transparent 28%),
-            linear-gradient(rgba(23,27,36,0.025) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(23,27,36,0.025) 1px, transparent 1px)
-          `,
-          backgroundSize:
-            "100% 100%, 100% 100%, 80px 80px, 80px 80px",
-          maskImage:
-            "linear-gradient(to right, transparent 3%, black 48%, black 100%)",
-        }}
-      />
+      {/* ========================================
+          ANIMATED SCULPTURAL RIBBON BACKGROUND
+      ======================================== */}
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-28 top-[8%] -z-10 h-[480px] w-[480px] rounded-full border border-[#3157E8]/[0.07]"
-      />
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-12 top-[18%] -z-10 h-[320px] w-[320px] rounded-full border border-[#171B24]/[0.045]"
-      />
-
-      {/* LEFT CONTENT */}
-      <div className="relative z-10 min-w-0 lg:py-5">
-        <div className="hero-eyebrow mb-7 flex items-center gap-3 sm:mb-8">
-          <span className="h-px w-10 shrink-0 bg-[#3157E8]" />
-          <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#737987] sm:text-[10px] sm:tracking-[0.25em]">
-            Where Ideas Take Shape
-          </p>
-        </div>
-
-        <h1 className="max-w-[790px] text-[clamp(3.5rem,7.5vw,7rem)] font-semibold leading-[0.94] tracking-[-0.078em] sm:leading-[0.9] lg:leading-[0.9]">
-          <span className="block overflow-hidden pb-[0.17em] -mb-[0.17em]">
-            <span className="hero-reveal-line block">
-              Ideas into
-            </span>
-          </span>
-
-          <span className="block overflow-hidden pb-[0.17em] -mb-[0.17em]">
-            <span className="hero-reveal-line block font-normal italic text-[#3157E8]">
-              meaningful
-            </span>
-          </span>
-
-          <span className="block overflow-hidden pb-[0.17em] -mb-[0.17em]">
-            <span className="hero-reveal-line block">
-              experiences<span className="text-[#F07845]">.</span>
-            </span>
-          </span>
-        </h1>
-
-        {/* DESCRIPTION */}
-        <div className="mt-6 max-w-[540px] sm:mt-7">
-          <p className="hero-description text-sm leading-7 text-[#737987] sm:text-base sm:leading-8">
-            We turn ambitious ideas into distinctive brands and digital
-            experiences. Bringing thoughtful design, creative direction
-            and technology together to make meaningful things happen.
-          </p>
-        </div>
-
-        {/* SERVICE HIGHLIGHTS */}
-        <div className="hero-services mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#737987] sm:text-[10px]">
-          <span>Strategy</span>
-          <span className="text-[#F07845]">✳</span>
-          <span>Design</span>
-          <span className="text-[#F07845]">✳</span>
-          <span>Development</span>
-        </div>
-
-        {/* CALL TO ACTION */}
-        <div className="mt-7 flex flex-wrap items-center gap-6 sm:mt-9">
-          <motion.a
-            href="#work"
-            whileHover={reduceMotion ? undefined : { y: -3 }}
-            whileTap={reduceMotion ? undefined : { scale: 0.97 }}
-            transition={{ type: "spring", stiffness: 280, damping: 22 }}
-            className="hero-cta group inline-flex items-center gap-5 bg-[#171B24] px-6 py-4 text-[10px] font-semibold uppercase tracking-[0.17em] !text-white transition-colors duration-300 hover:bg-[#3157E8] hover:!text-black sm:px-7"
+        className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+      >
+        {/* Blurred ribbon composition */}
+        <motion.div
+          animate={
+            reduceMotion
+              ? undefined
+              : {
+                  x: [0, 22, -12, 0],
+                  y: [0, 14, -8, 0],
+                }
+          }
+          transition={{
+            duration: 24,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          className="absolute -inset-[10%] opacity-40 blur-[150px]"
+        >
+          <svg
+            viewBox="0 0 1600 950"
+            preserveAspectRatio="xMidYMid slice"
+            className="h-full w-full"
+            fill="none"
           >
-            <span>Explore our work</span>
-            <span className="inline-block text-lg transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
-              ↗
-            </span>
-          </motion.a>
+            <defs>
+              <linearGradient
+                id="proximaOrangeRibbon"
+                x1="0"
+                y1="0"
+                x2="1"
+                y2="1"
+              >
+                <stop offset="0%" stopColor="#F07845" stopOpacity="0.15" />
+                <stop offset="45%" stopColor="#F07845" stopOpacity="0.95" />
+                <stop offset="60%" stopColor="#FFD0A8" stopOpacity="1" />
+                <stop offset="100%" stopColor="#E45D2D" stopOpacity="0.2" />
+              </linearGradient>
 
-          <a
-            href="#contact"
-            className="hero-cta group inline-flex items-center gap-3 border-b border-[#171B24]/30 pb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#171B24] transition-colors hover:border-[#3157E8] hover:text-[#3157E8]"
-          >
-            <span>Start a project</span>
-            <span className="transition-transform duration-300 group-hover:translate-x-1">
-              →
-            </span>
-          </a>
-        </div>
+              <linearGradient
+                id="proximaBlueRibbon"
+                x1="0"
+                y1="0"
+                x2="1"
+                y2="1"
+              >
+                <stop offset="0%" stopColor="#3157E8" stopOpacity="0.1" />
+                <stop offset="45%" stopColor="#3157E8" stopOpacity="0.9" />
+                <stop offset="60%" stopColor="#A9B9FF" stopOpacity="1" />
+                <stop offset="100%" stopColor="#263FBA" stopOpacity="0.15" />
+              </linearGradient>
+            </defs>
 
-        {/* BRAND STATEMENT */}
-        <div className="mt-9 flex items-center gap-4 border-t border-[#171B24]/10 pt-4 sm:mt-10">
-          <span className="h-2 w-2 shrink-0 rounded-full bg-[#F07845]" />
-          <p className="text-[9px] uppercase tracking-[0.16em] text-[#737987]">
-            Independent thinking. Purposeful creation.
-          </p>
-        </div>
+            {/* Orange ribbon */}
+            <motion.g
+              animate={
+                reduceMotion
+                  ? undefined
+                  : {
+                      x: [0, 35, -15, 0],
+                      y: [0, 18, -10, 0],
+                    }
+              }
+              transition={{
+                duration: 22,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+            >
+              <path
+                d="M-180 160 C220 -100 390 340 760 95 S1260 -80 1790 180"
+                stroke="url(#proximaOrangeRibbon)"
+                strokeWidth="62"
+                strokeLinecap="round"
+              />
+            </motion.g>
+
+            {/* Blue ribbon */}
+            <motion.g
+              animate={
+                reduceMotion
+                  ? undefined
+                  : {
+                      x: [0, -30, 15, 0],
+                      y: [0, -20, 12, 0],
+                    }
+              }
+              transition={{
+                duration: 27,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+            >
+              <path
+                d="M-150 760 C240 430 480 980 900 680 S1350 420 1780 720"
+                stroke="url(#proximaBlueRibbon)"
+                strokeWidth="68"
+                strokeLinecap="round"
+              />
+            </motion.g>
+          </svg>
+        </motion.div>
+
+        {/* Soft ivory veil */}
+        <div className="absolute inset-0 bg-[#F3F0E8]/20" />
+
+        {/* Ambient light */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,#F3F0E8_90%)] opacity-50" />
       </div>
 
-      {/* RIGHT VISUAL */}
-      <div
-        className="relative mx-auto flex aspect-square w-full max-w-[420px] items-center justify-center lg:max-w-[440px]"
-        onPointerMove={handlePointerMove}
-        onPointerLeave={resetPointer}
-        style={{ perspective: "1100px" }}
-      >
-        <div className="hero-visual-inner absolute inset-0">
-          {/* AMBIENT LIGHT */}
-          <motion.div
-            className="absolute inset-[13%] rounded-full bg-[#3157E8]/15 blur-[75px]"
-            animate={
-              reduceMotion
-                ? undefined
-                : {
-                    scale: [0.9, 1.12, 0.9],
-                    opacity: [0.3, 0.55, 0.3],
-                  }
-            }
-            transition={{
-              duration: 8,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-          />
+      {/* ========================================
+          HERO CONTENT
+      ======================================== */}
 
-          <motion.div
-            className="absolute bottom-[15%] right-[15%] h-32 w-32 rounded-full bg-[#F07845]/20 blur-[65px]"
-            animate={
-              reduceMotion
-                ? undefined
-                : { x: [0, -15, 0], y: [0, 14, 0] }
-            }
-            transition={{
-              duration: 9,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-          />
+      <div className="relative z-10 mx-auto max-w-[1600px] px-5 pb-14 pt-14 sm:px-8 sm:pb-16 sm:pt-16 lg:px-14 lg:pb-20 lg:pt-20">
+        <div className="grid w-full min-w-0 grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:gap-10 xl:gap-16">
 
-          {/* OUTER ORBIT */}
+          {/* LEFT CONTENT */}
           <motion.div
-            className="absolute inset-[5%] rounded-full border border-[#171B24]/15"
-            style={{
-              x: reduceMotion ? 0 : ringX,
-              y: reduceMotion ? 0 : ringY,
-            }}
-          />
-
-          {/* SECOND ORBIT */}
-          <motion.div
-            className="absolute inset-[14%] rounded-full border border-dashed border-[#3157E8]/30"
-            style={{
-              x: reduceMotion ? 0 : ringX,
-              y: reduceMotion ? 0 : ringY,
-            }}
-            animate={reduceMotion ? undefined : { rotate: 360 }}
-            transition={{
-              duration: 65,
-              repeat: Infinity,
-              ease: "linear",
-            }}
-          />
-
-          {/* INNER ORBIT */}
-          <motion.div
-            className="absolute inset-[24%] rounded-full border border-[#171B24]/15"
-            animate={reduceMotion ? undefined : { rotate: -360 }}
-            transition={{
-              duration: 80,
-              repeat: Infinity,
-              ease: "linear",
-            }}
-          />
-
-          {/* ORBITING PARTICLES */}
-          <motion.div
-            className="absolute inset-[14%]"
-            animate={reduceMotion ? undefined : { rotate: 360 }}
-            transition={{
-              duration: 22,
-              repeat: Infinity,
-              ease: "linear",
-            }}
+            initial={reduceMotion ? false : { opacity: 0, y: 28 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: easeOut }}
+            className="relative z-10 max-w-[620px]"
           >
-            <span className="absolute left-1/2 top-0 h-3 w-3 -translate-x-1/2 rounded-full bg-[#F07845] shadow-[0_0_18px_rgba(240,120,69,0.45)]" />
+            {/* Eyebrow */}
+            <div className="mb-7 flex items-center gap-3">
+              <span className="h-[2px] w-8 bg-[#F07845]" />
+
+              <span className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#737987] sm:text-xs">
+                THE PROXIMA STUDIO
+              </span>
+            </div>
+
+            {/* Heading */}
+            <h1 className="text-[clamp(3.4rem,6vw,6.3rem)] font-medium leading-[0.94] tracking-[-0.078em]">
+              Ideas into
+              <br />
+              meaningful
+              <br />
+              <span className="relative inline-block text-[#F07845]">
+                experiences.
+              </span>
+            </h1>
+
+            {/* Description */}
+            <p className="mt-7 max-w-[470px] text-[15px] leading-[1.8] text-[#737987] sm:text-base">
+              We turn ambitious ideas into distinctive brands and digital
+              experiences. Bringing thoughtful design, creative direction
+              and technology together to make meaningful things happen.
+            </p>
+
+            {/* Services */}
+            <div className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-2 text-[10px] font-semibold uppercase tracking-[0.19em] text-[#737987] sm:text-xs">
+              <span>Strategy</span>
+              <span className="text-[#F07845]">✳</span>
+              <span>Design</span>
+              <span className="text-[#F07845]">✳</span>
+              <span>Development</span>
+            </div>
+
+            {/* CTA BUTTONS */}
+            <div className="mt-10 flex flex-wrap items-center gap-4">
+              <a
+                href="#work"
+                className="group inline-flex min-h-[60px] items-center gap-5 rounded-full bg-[#171B24] py-2 pl-6 pr-2 text-sm font-medium text-white transition-all duration-300 hover:bg-[#F07845]"
+              >
+                <span className="whitespace-nowrap text-white">
+                  Explore our work
+                </span>
+
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-[#171B24] transition-transform duration-300 group-hover:rotate-45">
+                  ↗
+                </span>
+              </a>
+
+              <a
+                href="#contact"
+                className="group inline-flex items-center gap-2 py-3 text-sm font-medium text-[#171B24] transition-colors hover:text-[#F07845]"
+              >
+                Start a project
+
+                <span className="transition-transform duration-300 group-hover:translate-x-1">
+                  →
+                </span>
+              </a>
+            </div>
+
+            {/* Bottom statement */}
+            <div className="mt-14 flex items-center gap-4 border-t border-[#171B24]/10 pt-6 sm:mt-16">
+              <span className="h-2 w-2 shrink-0 rounded-full bg-[#F07845]" />
+
+              <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#737987] sm:text-xs">
+                Independent thinking. Purposeful creation.
+              </p>
+            </div>
           </motion.div>
 
-          <motion.div
-            className="absolute inset-[24%]"
-            animate={reduceMotion ? undefined : { rotate: -360 }}
-            transition={{
-              duration: 30,
-              repeat: Infinity,
-              ease: "linear",
-            }}
-          >
-            <span className="absolute bottom-0 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-[#3157E8]" />
-          </motion.div>
-
-          {/* GEOMETRIC CORE */}
-          <motion.div
-            className="absolute inset-[29%] border border-[#171B24]/25"
-            style={{
-              x: reduceMotion ? 0 : shapeX,
-              y: reduceMotion ? 0 : shapeY,
-              rotateX: reduceMotion ? 0 : tiltX,
-              rotateY: reduceMotion ? 0 : tiltY,
-              rotateZ: 45,
-              transformStyle: "preserve-3d",
-            }}
-          />
+          {/* ========================================
+              RIGHT ARTWORK SHOWCASE
+          ======================================== */}
 
           <motion.div
-            className="absolute inset-[29%] bg-[#3157E8] shadow-[0_25px_70px_rgba(49,87,232,0.2)]"
-            style={{
-              x: reduceMotion ? 0 : shapeX,
-              y: reduceMotion ? 0 : shapeY,
-              rotateX: reduceMotion ? 0 : tiltX,
-              rotateY: reduceMotion ? 0 : tiltY,
-              transformStyle: "preserve-3d",
-            }}
-            animate={
-              reduceMotion ? undefined : { rotateZ: [-12, -8, -12] }
+            initial={
+              reduceMotion ? false : { opacity: 0, scale: 0.94, x: 25 }
             }
+            animate={{ opacity: 1, scale: 1, x: 0 }}
             transition={{
-              duration: 9,
-              repeat: Infinity,
-              ease: "easeInOut",
+              duration: 1,
+              delay: 0.15,
+              ease: easeOut,
             }}
-          />
-
-          <motion.div
-            className="absolute inset-[39%] bg-[#F07845] shadow-[0_15px_35px_rgba(240,120,69,0.25)]"
-            style={{
-              x: reduceMotion ? 0 : coreX,
-              y: reduceMotion ? 0 : coreY,
-              rotateX: reduceMotion ? 0 : tiltX,
-              rotateY: reduceMotion ? 0 : tiltY,
-              transformStyle: "preserve-3d",
-              translateZ: 35,
-            }}
-            animate={
-              reduceMotion
-                ? undefined
-                : {
-                    rotateZ: [12, 102, 12],
-                    scale: [1, 1.06, 1],
-                  }
-            }
-            transition={{
-              duration: 13,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-          />
-
-          {/* BRAND LOGO */}
-          <motion.div
-            className="absolute inset-0 z-10 flex flex-col items-center justify-center text-center"
-            style={{
-              x: reduceMotion ? 0 : coreX,
-              y: reduceMotion ? 0 : coreY,
-              translateZ: 55,
-            }}
+            className="relative min-w-0 w-full max-w-full"
           >
-            <Image
-              src="/TheProximaStudioWhite.png"
-              alt="The Proxima Studio"
-              width={1500}
-              height={1500}
-              priority
-              className="mb-3 h-12 w-12 object-contain mix-blend-multiply sm:h-14 sm:w-14"
+            {/* Decorative orbit */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-5 -top-8 z-0 h-32 w-32 rounded-full border border-[#3157E8]/15 sm:-right-8 sm:-top-10 sm:h-44 sm:w-44"
             />
 
-            <span className="mt-2 block text-[8px] uppercase tracking-[0.3em] text-[#F3F0E8] sm:text-[9px] sm:tracking-[0.35em]">
-              Beyond the expected
-            </span>
+            <div className="relative z-10">
+              {/* Artwork container */}
+              <div className="group relative aspect-[1.12/1] w-full min-w-0 max-w-full overflow-hidden rounded-[1.5rem] bg-[#E8E4DA] shadow-[0_30px_90px_rgba(23,27,36,0.13)] sm:aspect-[1.15/1] sm:rounded-[2rem]">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeSlide.image}
+                    initial={
+                      reduceMotion
+                        ? { opacity: 0 }
+                        : { opacity: 0, scale: 1.06, x: 18 }
+                    }
+                    animate={{ opacity: 1, scale: 1, x: 0 }}
+                    exit={
+                      reduceMotion
+                        ? { opacity: 0 }
+                        : { opacity: 0, scale: 0.98, x: -12 }
+                    }
+                    transition={{
+                      duration: reduceMotion ? 0.15 : 0.85,
+                      ease: easeOut,
+                    }}
+                    className="absolute inset-0"
+                  >
+                    <Image
+                      src={activeSlide.image}
+                      alt={`${activeSlide.category} visual`}
+                      fill
+                      loading="eager"
+                      sizes="(max-width: 1024px) 100vw, 55vw"
+                      className="object-cover"
+                    />
+                  </motion.div>
+                </AnimatePresence>
+
+                {/* Image overlay */}
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#171B24]/35 via-transparent to-[#171B24]/5" />
+
+                {/* Top label */}
+                <div className="absolute left-5 right-5 top-5 flex items-center justify-between sm:left-7 sm:right-7 sm:top-7">
+                  <span className="rounded-full border border-white/30 bg-black/20 px-4 py-2 text-[9px] font-semibold tracking-[0.2em] text-white backdrop-blur-md sm:text-[10px]">
+                    PROXIMA / SERVICES
+                  </span>
+
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-black/20 text-xs text-white backdrop-blur-md">
+                    ↗
+                  </span>
+                </div>
+
+                {/* Bottom slide information */}
+                <div className="absolute bottom-6 left-5 right-5 flex items-end justify-between gap-4 sm:bottom-8 sm:left-8 sm:right-8">
+                  <div className="min-w-0">
+                    <AnimatePresence mode="wait">
+                      <motion.div
+                        key={activeSlide.number}
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -8 }}
+                        transition={{ duration: 0.35 }}
+                      >
+                        <p className="mb-2 text-[9px] font-semibold tracking-[0.24em] text-white/75 sm:text-[10px]">
+                          {activeSlide.number} / 06
+                        </p>
+
+                        <h2 className="max-w-[390px] text-2xl font-medium leading-tight tracking-[-0.045em] text-white sm:text-3xl lg:text-4xl">
+                          {activeSlide.title}
+                        </h2>
+
+                        <p className="mt-3 text-[9px] font-semibold tracking-[0.2em] text-white/75 sm:text-[10px]">
+                          {activeSlide.category}
+                        </p>
+                      </motion.div>
+                    </AnimatePresence>
+                  </div>
+
+                  <span className="mb-1 hidden h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/40 text-white sm:flex">
+                    ↗
+                  </span>
+                </div>
+              </div>
+
+              {/* Progress indicators */}
+              <div className="mt-6 flex items-center gap-2">
+                {slides.map((slide, index) => (
+                  <div
+                    key={slide.number}
+                    className="relative h-[3px] flex-1 overflow-hidden rounded-full bg-[#171B24]/10"
+                  >
+                    <motion.div
+                      key={`${activeIndex}-${index}`}
+                      initial={{ width: "0%" }}
+                      animate={{
+                        width: index === activeIndex ? "100%" : "0%",
+                      }}
+                      transition={{
+                        duration:
+                          index === activeIndex ? slideDuration / 1000 : 0,
+                        ease: "linear",
+                      }}
+                      className="absolute inset-y-0 left-0 rounded-full bg-[#F07845]"
+                    />
+                  </div>
+                ))}
+              </div>
+
+              {/* Current service footer */}
+              <div className="mt-4 flex items-center justify-between">
+                <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#737987] sm:text-[10px]">
+                  A closer look at what we create
+                </p>
+
+                <p className="text-xs font-medium tabular-nums text-[#171B24]">
+                  {activeSlide.number}
+                  <span className="text-[#737987]"> / 06</span>
+                </p>
+              </div>
+            </div>
+
+            {/* Decorative accent */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-8 -left-8 z-0 h-24 w-24 rounded-full border border-[#F07845]/30"
+            />
           </motion.div>
-
-          {/* FLOATING ELEMENTS */}
-          <motion.div
-            className="absolute left-[7%] top-[25%] h-3 w-3 rounded-full bg-[#F07845]"
-            animate={
-              reduceMotion
-                ? undefined
-                : { y: [0, -13, 0], x: [0, 5, 0] }
-            }
-            transition={{
-              duration: 6,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-          />
-
-          <motion.div
-            className="absolute bottom-[14%] right-[12%] h-5 w-5 bg-[#3157E8]"
-            animate={
-              reduceMotion
-                ? undefined
-                : { y: [0, -14, 0], rotate: [0, 90, 180] }
-            }
-            transition={{
-              duration: 8,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-          />
-
-          {/* EDITORIAL LABELS */}
-          <span className="absolute right-0 top-[12%] text-[8px] uppercase tracking-[0.2em] text-[#737987] sm:text-[9px] sm:tracking-[0.25em]">
-            EST. 2026
-          </span>
-
-          <span className="absolute bottom-[8%] left-0 text-[8px] uppercase tracking-[0.2em] text-[#737987] sm:text-[9px] sm:tracking-[0.25em]">
-            CREATIVE / TECHNOLOGY
-          </span>
-
-          <span className="absolute left-[10%] top-[12%] h-1.5 w-1.5 rounded-full bg-[#3157E8]" />
         </div>
       </div>
     </section>

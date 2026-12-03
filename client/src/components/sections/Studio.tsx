@@ -7,12 +7,19 @@ import { ArrowUpRight, Plus } from "lucide-react";
 export default function Studio() {
   const reduceMotion = useReducedMotion();
 
+  const reveal = {
+    initial: reduceMotion ? false : { opacity: 0, y: 25 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true },
+    transition: { duration: 0.75, ease: "easeOut" as const },
+  };
+
   return (
     <section
       id="studio"
       className="relative isolate overflow-hidden bg-[#171B24] px-6 py-20 text-[#F3F0E8] sm:px-10 sm:py-24 lg:px-12 lg:py-28"
     >
-      {/* BACKGROUND */}
+      {/* BACKGROUND GRID — UNCHANGED COLOUR */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 opacity-[0.12]"
@@ -25,6 +32,7 @@ export default function Studio() {
         }}
       />
 
+      {/* AMBIENT LIGHT */}
       <motion.div
         aria-hidden="true"
         className="pointer-events-none absolute -right-32 top-0 -z-10 h-[440px] w-[440px] rounded-full bg-[#3157E8]/20 blur-[120px]"
@@ -37,224 +45,238 @@ export default function Studio() {
       />
 
       <div className="mx-auto max-w-[1250px]">
-        {/* HEADER */}
+
+        {/* SECTION HEADER */}
         <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="mb-12 flex items-center justify-between"
+          {...reveal}
+          className="mb-16 flex items-center justify-between border-b border-white/10 pb-5"
         >
           <div className="flex items-center gap-3">
             <span className="h-px w-9 bg-[#F07845]" />
-            <span className="text-[10px] font-semibold uppercase tracking-[0.24em] text-white/45">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.24em] text-white/50">
               Inside The Studio
             </span>
           </div>
 
           <span className="hidden text-[9px] uppercase tracking-[0.2em] text-white/30 sm:block">
-            Independent by nature / 2026
+            Ideas / Perspective / Possibility
           </span>
         </motion.div>
 
-        {/* MAIN CONTENT */}
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+        {/* INTRODUCTION */}
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
 
-          {/* LEFT CONTENT */}
-          <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-          >
-            <p className="mb-6 text-[10px] font-medium uppercase tracking-[0.2em] text-[#C0B89A]">
-              A creative perspective
+          {/* LEFT — EDITORIAL HEADLINE */}
+          <motion.div {...reveal} className="relative z-10">
+            <p className="mb-7 text-[10px] font-medium uppercase tracking-[0.22em] text-[#C0B89A]">
+              Beyond the expected.
             </p>
 
-            <h2 className="text-[clamp(3.5rem,7vw,6.8rem)] font-medium leading-[0.9] tracking-[-0.085em]">
-              We think
+            <h2 className="text-[clamp(3.6rem,7.5vw,7.2rem)] font-medium leading-[0.86] tracking-[-0.09em]">
+              Different
               <br />
               <span className="font-normal italic text-[#C0B89A]">
-                differently.
+                thinking.
               </span>
               <br />
-              We make
+              Meaningful
               <br />
               <span className="text-[#3157E8]">
-                meaning.
+                making.
               </span>
             </h2>
 
-            <div className="mt-8 flex items-start gap-4">
-              <span className="mt-2 h-px w-9 shrink-0 bg-[#F07845]" />
-
-              <p className="max-w-[390px] text-sm leading-7 text-white/55">
-                The Proxima Studio is an independent creative and
-                technology studio bringing strategy, design and
-                development together to turn ambitious ideas into
-                meaningful experiences.
-              </p>
+            <div className="mt-10 flex items-center gap-5">
+              <span className="h-px w-12 bg-[#F07845]" />
+              <span className="text-[9px] uppercase tracking-[0.2em] text-white/40">
+                A creative and technology studio
+              </span>
             </div>
-
-            <motion.a
-              href="#contact"
-              whileHover={reduceMotion ? undefined : { x: 5 }}
-              className="group mt-9 inline-flex items-center gap-3 border-b border-white/30 pb-2 text-[10px] font-semibold uppercase tracking-[0.17em] transition-colors hover:border-[#F07845] hover:text-[#F07845]"
-            >
-              Let's create something
-              <ArrowUpRight
-                size={16}
-                className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-              />
-            </motion.a>
           </motion.div>
 
-          {/* RIGHT VISUAL COMPOSITION */}
+          {/* RIGHT — STUDIO STATEMENT + ARTWORK */}
           <motion.div
-            initial={reduceMotion ? false : { opacity: 0, scale: 0.92 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1 }}
-            className="relative mx-auto aspect-[1.08/1] w-full max-w-[470px]"
+            {...reveal}
+            transition={{ duration: 0.85, delay: 0.12 }}
+            className="flex flex-col justify-between"
           >
-            {/* AMBIENT LIGHT */}
-            <div className="absolute inset-[12%] rounded-full bg-[#3157E8]/20 blur-[85px]" />
+            <div className="max-w-[390px] lg:ml-auto">
+              <p className="text-[10px] uppercase tracking-[0.2em] text-[#C0B89A]">
+                Who we are
+              </p>
 
-            {/* OUTER FRAME */}
-            <div className="absolute inset-[7%] border border-white/15" />
+              <p className="mt-5 text-[15px] leading-[1.9] text-white/65 sm:text-base">
+                We bring ideas to life through the intersection of
+                strategy, design and technology. Thoughtful in our
+                approach, ambitious in our thinking and intentional
+                in everything we create.
+              </p>
 
-            <div className="absolute inset-[15%] border border-dashed border-white/15" />
+              <a
+                href="#contact"
+                className="group mt-7 inline-flex items-center gap-3 border-b border-white/30 pb-2 text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors hover:border-[#F07845] hover:text-[#F07845]"
+              >
+                Let's work together
+                <ArrowUpRight
+                  size={16}
+                  className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                />
+              </a>
+            </div>
 
-            {/* ORBIT */}
-            <motion.div
-              className="absolute inset-[18%] rounded-full border border-[#C0B89A]/35"
-              animate={
-                reduceMotion ? undefined : { rotate: 360 }
-              }
-              transition={{
-                duration: 35,
-                repeat: Infinity,
-                ease: "linear",
-              }}
-            >
-              <span className="absolute left-1/2 top-0 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F07845] shadow-[0_0_18px_rgba(240,120,69,0.6)]" />
-            </motion.div>
+            {/* ABSTRACT STUDIO ARTWORK */}
+            <div className="relative mx-auto mt-12 aspect-[1.45/1] w-full max-w-[440px] overflow-hidden border border-white/10 lg:ml-auto lg:mt-14">
 
-            <motion.div
-              className="absolute inset-[28%] rounded-full border border-white/20"
-              animate={
-                reduceMotion ? undefined : { rotate: -360 }
-              }
-              transition={{
-                duration: 45,
-                repeat: Infinity,
-                ease: "linear",
-              }}
-            />
+              <div className="absolute inset-0 bg-gradient-to-br from-[#3157E8]/10 via-transparent to-[#F07845]/10" />
 
-            {/* MAIN GEOMETRIC FORM */}
-            <motion.div
-              className="absolute left-1/2 top-1/2 h-[47%] w-[47%] -translate-x-1/2 -translate-y-1/2 rotate-45 bg-[#3157E8]"
-              animate={
-                reduceMotion
-                  ? undefined
-                  : {
-                      rotate: [45, 55, 45],
-                      scale: [1, 1.07, 1],
-                    }
-              }
-              transition={{
-                duration: 9,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-            />
+              <div className="absolute left-5 top-5 flex items-center gap-2">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#F07845]" />
+                <span className="text-[8px] uppercase tracking-[0.2em] text-white/45">
+                  The creative process
+                </span>
+              </div>
 
-            <motion.div
-              className="absolute left-1/2 top-1/2 h-[23%] w-[23%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F07845]"
-              animate={
-                reduceMotion ? undefined : { scale: [1, 1.2, 1] }
-              }
-              transition={{
-                duration: 5,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-            />
+              {/* ORBIT */}
+              <motion.div
+                className="absolute left-1/2 top-1/2 h-[72%] aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#C0B89A]/40"
+                animate={reduceMotion ? undefined : { rotate: 360 }}
+                transition={{
+                  duration: 35,
+                  repeat: Infinity,
+                  ease: "linear",
+                }}
+              >
+                <span className="absolute left-1/2 top-0 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F07845] shadow-[0_0_18px_rgba(240,120,69,.7)]" />
+              </motion.div>
 
-            {/* FLOATING ELEMENTS */}
-            <motion.div
-              className="absolute right-[13%] top-[22%] h-4 w-4 border border-[#C0B89A]"
-              animate={
-                reduceMotion
-                  ? undefined
-                  : { rotate: 180, y: [-8, 8, -8] }
-              }
-              transition={{
-                duration: 7,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-            />
+              <motion.div
+                className="absolute left-1/2 top-1/2 h-[53%] aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/20"
+                animate={reduceMotion ? undefined : { rotate: -360 }}
+                transition={{
+                  duration: 45,
+                  repeat: Infinity,
+                  ease: "linear",
+                }}
+              />
 
-            <motion.div
-              className="absolute bottom-[19%] left-[14%] h-3 w-3 rounded-full bg-[#F07845]"
-              animate={
-                reduceMotion ? undefined : { y: [0, -15, 0] }
-              }
-              transition={{
-                duration: 4,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-            />
+              {/* GEOMETRIC FORMS */}
+              <motion.div
+                className="absolute left-1/2 top-1/2 h-[35%] w-[35%] -translate-x-1/2 -translate-y-1/2 rotate-45 bg-[#3157E8] shadow-[0_0_65px_rgba(49,87,232,.3)]"
+                animate={
+                  reduceMotion
+                    ? undefined
+                    : {
+                        rotate: [45, 65, 45],
+                        scale: [1, 1.08, 1],
+                      }
+                }
+                transition={{
+                  duration: 9,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+              />
 
-            {/* EDITORIAL LABELS */}
-            <span className="absolute left-0 top-[8%] text-[8px] uppercase tracking-[0.2em] text-white/40">
-              Creative thinking
-            </span>
+              <motion.div
+                className="absolute left-1/2 top-1/2 h-[15%] w-[15%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F07845]"
+                animate={
+                  reduceMotion ? undefined : { scale: [1, 1.25, 1] }
+                }
+                transition={{
+                  duration: 5,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+              />
 
-            <span className="absolute bottom-[8%] right-0 text-[8px] uppercase tracking-[0.2em] text-white/40">
-              Purposeful creation
-            </span>
+              {/* FLOATING DETAILS */}
+              <motion.div
+                className="absolute right-[15%] top-[24%] h-4 w-4 border border-[#C0B89A]"
+                animate={
+                  reduceMotion
+                    ? undefined
+                    : { rotate: 180, y: [-8, 8, -8] }
+                }
+                transition={{
+                  duration: 7,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+              />
 
-            <span className="absolute right-[3%] top-[48%] text-[8px] uppercase tracking-[0.15em] text-[#C0B89A] [writing-mode:vertical-rl]">
-              EST. 2026
-            </span>
+              <Plus
+                size={15}
+                strokeWidth={1}
+                className="absolute bottom-5 left-5 text-white/40"
+              />
 
-            <Plus
-              size={16}
-              strokeWidth={1}
-              className="absolute left-[8%] bottom-[30%] text-white/35"
-            />
+              <span className="absolute bottom-6 right-5 text-[8px] uppercase tracking-[0.2em] text-white/40">
+                Ideas into form / 001
+              </span>
+            </div>
           </motion.div>
         </div>
 
-        {/* BOTTOM STATEMENT */}
+        {/* BOTTOM STUDIO PRINCIPLES */}
         <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="mt-16 grid grid-cols-1 gap-6 border-t border-white/15 pt-7 sm:grid-cols-2 sm:items-end"
+          {...reveal}
+          className="mt-20 border-t border-white/15 pt-8"
         >
-          <div>
-            <p className="text-[9px] uppercase tracking-[0.2em] text-white/35">
-              What drives us
-            </p>
+          <div className="mb-8 flex items-center justify-between">
+            <span className="text-[9px] uppercase tracking-[0.2em] text-white/35">
+              Our perspective
+            </span>
 
-            <p className="mt-3 text-xl font-medium tracking-[-0.04em] sm:text-2xl">
-              Curiosity in thought.
-              <span className="font-normal italic text-[#C0B89A]">
-                {" "}Purpose in action.
-              </span>
-            </p>
+            <span className="text-[9px] uppercase tracking-[0.2em] text-white/30">
+              01 — 03
+            </span>
           </div>
 
-          <div className="sm:justify-self-end">
-            <span className="text-[9px] uppercase tracking-[0.2em] text-white/35">
-              Strategy · Design · Technology
-            </span>
+          <div className="grid grid-cols-1 gap-7 sm:grid-cols-3 sm:gap-5">
+            {[
+              {
+                number: "01",
+                title: "Think boldly.",
+                description: "Question the ordinary. Explore the possible.",
+                color: "#C0B89A",
+              },
+              {
+                number: "02",
+                title: "Create purposefully.",
+                description: "Make every detail count.",
+                color: "#F07845",
+              },
+              {
+                number: "03",
+                title: "Build meaningfully.",
+                description: "Turn vision into lasting experiences.",
+                color: "#3157E8",
+              },
+            ].map((item) => (
+              <div
+                key={item.number}
+                className="group border-t border-white/10 pt-5 transition-colors duration-300 hover:border-white/35"
+              >
+                <div className="mb-5 flex items-center justify-between">
+                  <span className="text-[9px] tracking-[0.18em] text-white/35">
+                    {item.number}
+                  </span>
+
+                  <span
+                    className="h-2 w-2 rounded-full"
+                    style={{ backgroundColor: item.color }}
+                  />
+                </div>
+
+                <h3 className="text-xl font-medium tracking-[-0.045em] text-[#F3F0E8] sm:text-2xl">
+                  {item.title}
+                </h3>
+
+                <p className="mt-3 text-[12px] leading-6 text-white/45">
+                  {item.description}
+                </p>
+              </div>
+            ))}
           </div>
         </motion.div>
       </div>

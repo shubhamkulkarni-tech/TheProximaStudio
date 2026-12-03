@@ -4,7 +4,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import {
   AnimatePresence,
   motion,
@@ -24,12 +24,19 @@ export default function Navbar() {
   const reduceMotion = useReducedMotion();
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 20);
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
 
     handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
 
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -42,202 +49,222 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setIsOpen(false);
+      if (event.key === "Escape") {
+        setIsOpen(false);
+      }
     };
 
     window.addEventListener("keydown", handleEscape);
-    return () => window.removeEventListener("keydown", handleEscape);
+
+    return () => {
+      window.removeEventListener("keydown", handleEscape);
+    };
   }, []);
 
   const closeMenu = () => setIsOpen(false);
 
-  const navVariants = {
-    hidden: { opacity: 0, y: reduceMotion ? 0 : -10 },
-    visible: (index: number) => ({
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: reduceMotion ? 0 : 0.45,
-        delay: reduceMotion ? 0 : 0.12 + index * 0.09,
-        ease: "easeOut" as const,
-      },
-    }),
-  };
-
   return (
-    <header
-      className={`sticky top-0 z-50 border-b transition-all duration-300 ${
-        isScrolled
-          ? "border-[#171B24]/10 bg-[#F3F0E8]/95 shadow-[0_5px_25px_rgba(23,27,36,0.05)] backdrop-blur-xl"
-          : "border-[#171B24]/10 bg-[#F3F0E8]"
-      }`}
-    >
-      <div className="container-wide flex h-[88px] items-center justify-between gap-6 md:h-[96px]">
-
-        {/* BRAND LOGO */}
-        <Link
-          href="/"
-          aria-label="The Proxima Studio home"
-          onClick={closeMenu}
-          className="relative z-[60] flex shrink-0 items-center gap-4"
+    <>
+      {/* MAIN NAVBAR */}
+      <header
+        className={`sticky top-0 z-50 w-full border-b border-[#171B24]/[0.08] transition-all duration-500 ${
+          isScrolled
+            ? "bg-[#F3F0E8]/90 shadow-[0_5px_25px_rgba(23,27,36,0.045)] backdrop-blur-xl"
+            : "bg-[#F3F0E8]"
+        }`}
+      >
+        <div
+          className={`container-wide mx-auto flex items-center justify-between gap-6 transition-all duration-500 ${
+            isScrolled
+              ? "h-[76px]"
+              : "h-[96px] md:h-[104px]"
+          }`}
         >
-          <Image
-            src="/TheProximaStudioWhite.png"
-            alt="Proxima logo"
-            width={96}
-            height={96}
-            priority
-            className="h-[72px] w-[72px] object-contain mix-blend-multiply"
-          />
+          {/* BRAND LOGO */}
+          <Link
+            href="/"
+            aria-label="The Proxima Studio home"
+            onClick={closeMenu}
+            className="group relative z-[60] flex shrink-0 items-center gap-3"
+          >
+            <Image
+              src="/TheProximaStudioBlack.png"
+              alt="The Proxima Studio"
+              width={96}
+              height={96}
+              priority
+              className={`object-contain mix-blend-multiply transition-all duration-500 ${
+                isScrolled
+                  ? "h-[52px] w-[52px]"
+                  : "h-[66px] w-[66px]"
+              }`}
+            />
 
-          <span className="flex flex-col leading-none">
-            <span className="text-[17px] font-bold tracking-[-0.045em] text-[#171B24] md:text-[19px]">
-              THE PROXIMA
+            <span className="flex flex-col leading-none">
+              <span className="text-[18px] font-bold tracking-[-0.055em] text-[#171B24] md:text-[20px]">
+                THE PROXIMA
+              </span>
+
+              <span className="mt-[8px] text-[11px] font-semibold tracking-[0.36em] text-[#F07845]">
+                STUDIO
+              </span>
             </span>
-            <span className="mt-2 text-[10px] font-medium tracking-[0.38em] text-[#171B24]/75 md:text-[11px]">
-              STUDIO
-            </span>
-          </span>
-        </Link>
+          </Link>
 
-        {/* DESKTOP NAVIGATION + CTA */}
-        <div className="hidden items-center gap-8 md:flex lg:gap-10 xl:gap-12">
-
-          <nav className="flex items-center gap-7 lg:gap-10 xl:gap-12">
+          {/* DESKTOP NAVIGATION */}
+          <nav
+            aria-label="Main navigation"
+            className="hidden items-center gap-9 lg:flex xl:gap-12"
+          >
             {navigation.map((item, index) => (
               <motion.div
                 key={item.label}
-                custom={index}
-                variants={navVariants}
-                initial="hidden"
-                animate="visible"
+                initial={
+                  reduceMotion ? false : { opacity: 0, y: -7 }
+                }
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: reduceMotion ? 0 : 0.4,
+                  delay: reduceMotion ? 0 : index * 0.07,
+                }}
               >
                 <Link
                   href={item.href}
-                  className="group relative inline-flex items-center py-3 text-[14px] font-semibold tracking-[0.01em] text-[#171B24] transition-colors duration-300 hover:text-[#3157E8]"
+                  className="group relative inline-flex items-center py-3 text-[15px] font-medium tracking-[0.01em] text-[#343943] transition-colors duration-300 hover:text-[#F07845]"
                 >
-                  <span className="transition-transform duration-300 group-hover:-translate-y-[2px]">
-                    {item.label}
-                  </span>
+                  {item.label}
 
-                  <span className="absolute bottom-1 left-0 h-[2px] w-0 rounded-full bg-[#3157E8] transition-all duration-300 ease-out group-hover:w-full" />
+                  <span className="absolute bottom-[5px] left-0 h-px w-0 bg-[#F07845] transition-all duration-300 ease-out group-hover:w-full" />
                 </Link>
               </motion.div>
             ))}
           </nav>
 
-          {/* CTA BUTTON */}
-          <motion.div
-            initial={reduceMotion ? false : { opacity: 0, scale: 0.92 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.45, delay: reduceMotion ? 0 : 0.5 }}
-          >
+          {/* DESKTOP CTA */}
+          <div className="hidden lg:block">
             <Link
               href="#contact"
-              className="group inline-flex shrink-0 items-center justify-center gap-3 rounded-full border border-[#171B24] bg-[#171B24] px-8 py-[16px] text-[13px] font-semibold !text-white transition-all duration-300 hover:bg-[#F3F0E8] hover:!text-[#171B24]"
+              className="group inline-flex items-center gap-5 rounded-full border border-[#171B24]/30 bg-transparent py-[11px] pl-6 pr-[10px] text-[14px] font-semibold tracking-[0.015em] text-[#171B24] transition-all duration-300 hover:border-[#F07845] hover:bg-[#F07845] hover:text-white"
             >
-              <span>Let&apos;s Talk</span>
+              <span className="whitespace-nowrap">
+                Let&apos;s Talk
+              </span>
 
-              <ArrowRight
-                size={19}
-                className="text-white transition-all duration-300 group-hover:translate-x-1 group-hover:text-[#171B24]"
-              />
+              <span className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-full bg-[#171B24] text-white transition-all duration-300 group-hover:bg-white group-hover:text-[#F07845]">
+                <ArrowUpRight
+                  size={17}
+                  strokeWidth={1.8}
+                  className="transition-transform duration-300 group-hover:translate-x-[1px] group-hover:-translate-y-[1px]"
+                />
+              </span>
             </Link>
-          </motion.div>
-        </div>
+          </div>
 
-        {/* MOBILE MENU BUTTON */}
-        <button
-          type="button"
-          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={isOpen}
-          aria-controls="mobile-navigation"
-          onClick={() => setIsOpen((open) => !open)}
-          className="relative z-[60] flex h-11 w-11 items-center justify-center rounded-full border border-[#171B24]/20 text-[#171B24] transition-colors hover:border-[#171B24] hover:bg-[#171B24] hover:text-white md:hidden"
-        >
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.span
-              key={isOpen ? "close" : "menu"}
-              initial={reduceMotion ? false : { opacity: 0, rotate: -45 }}
-              animate={{ opacity: 1, rotate: 0 }}
-              exit={reduceMotion ? undefined : { opacity: 0, rotate: 45 }}
-              transition={{ duration: 0.18 }}
-            >
-              {isOpen ? <X size={20} /> : <Menu size={20} />}
-            </motion.span>
-          </AnimatePresence>
-        </button>
-      </div>
+          {/* MOBILE MENU BUTTON */}
+          <button
+            type="button"
+            aria-label={
+              isOpen
+                ? "Close navigation menu"
+                : "Open navigation menu"
+            }
+            aria-expanded={isOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setIsOpen((open) => !open)}
+            className="relative z-[60] flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#171B24]/20 text-[#171B24] transition-all duration-300 hover:border-[#F07845] hover:text-[#F07845] lg:hidden"
+          >
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={isOpen ? "close" : "menu"}
+                initial={
+                  reduceMotion ? false : { opacity: 0, rotate: -45 }
+                }
+                animate={{ opacity: 1, rotate: 0 }}
+                exit={
+                  reduceMotion
+                    ? undefined
+                    : { opacity: 0, rotate: 45 }
+                }
+                transition={{ duration: 0.18 }}
+              >
+                {isOpen ? <X size={20} /> : <Menu size={20} />}
+              </motion.span>
+            </AnimatePresence>
+          </button>
+        </div>
+      </header>
 
       {/* MOBILE NAVIGATION */}
       <AnimatePresence>
         {isOpen && (
           <motion.nav
             id="mobile-navigation"
-            initial={reduceMotion ? false : { opacity: 0, y: -12 }}
+            aria-label="Mobile navigation"
+            initial={
+              reduceMotion ? false : { opacity: 0, y: -10 }
+            }
             animate={{ opacity: 1, y: 0 }}
-            exit={reduceMotion ? undefined : { opacity: 0, y: -12 }}
+            exit={
+              reduceMotion
+                ? undefined
+                : { opacity: 0, y: -10 }
+            }
             transition={{ duration: 0.25 }}
-            className="absolute left-0 top-full z-50 w-full border-b border-[#171B24]/15 bg-[#F3F0E8] px-6 pb-8 pt-5 shadow-xl md:hidden"
+            className="fixed inset-x-0 top-0 z-40 flex h-[100dvh] flex-col overflow-y-auto bg-[#F3F0E8] px-6 pb-6 pt-[112px] lg:hidden"
           >
-            <div className="mb-5 flex items-center justify-between">
-              <span className="text-[9px] font-semibold uppercase tracking-[0.22em] text-[#737987]">
+            {/* MENU LABEL */}
+            <div className="mb-4 border-b border-[#171B24]/15 pb-4">
+              <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#737987]">
                 Navigation
-              </span>
-              <span className="text-[9px] tracking-wider text-[#737987]">
-                THE PROXIMA STUDIO
               </span>
             </div>
 
+            {/* NAVIGATION LINKS */}
             <div className="flex flex-col">
               {navigation.map((item, index) => (
                 <motion.div
                   key={item.label}
-                  initial={reduceMotion ? false : { opacity: 0, x: -15 }}
+                  initial={
+                    reduceMotion ? false : { opacity: 0, x: -12 }
+                  }
                   animate={{ opacity: 1, x: 0 }}
                   transition={{
-                    duration: 0.3,
+                    duration: reduceMotion ? 0 : 0.3,
                     delay: reduceMotion ? 0 : index * 0.06,
                   }}
                 >
                   <Link
                     href={item.href}
                     onClick={closeMenu}
-                    className="group flex items-center justify-between border-b border-[#171B24]/15 py-5 text-[26px] font-semibold tracking-[-0.05em] text-[#171B24] transition-colors hover:text-[#3157E8]"
+                    className="group flex items-center justify-between border-b border-[#171B24]/15 py-[17px] text-[27px] font-medium tracking-[-0.055em] text-[#171B24] transition-colors duration-300 hover:text-[#F07845]"
                   >
                     <span>{item.label}</span>
 
-                    <span className="flex items-center gap-4 text-[10px] font-medium tracking-widest text-[#737987]">
+                    <span className="text-[10px] font-medium tracking-widest text-[#737987] transition-colors group-hover:text-[#F07845]">
                       0{index + 1}
-                      <ArrowRight
-                        size={17}
-                        className="transition-transform duration-300 group-hover:translate-x-1"
-                      />
                     </span>
                   </Link>
                 </motion.div>
               ))}
             </div>
 
+            {/* MOBILE CTA */}
             <Link
               href="#contact"
               onClick={closeMenu}
-              className="group mt-7 flex items-center justify-between rounded-full border border-[#171B24] bg-[#171B24] px-7 py-5 text-[12px] font-semibold uppercase tracking-[0.12em] !text-white transition-all duration-300 hover:bg-[#F3F0E8] hover:!text-[#171B24]"
+              className="group mt-auto flex min-h-[62px] w-full shrink-0 items-center justify-between rounded-full border border-[#F07845] bg-[#F07845] px-6 text-[13px] font-semibold tracking-[0.04em] text-white transition-all duration-300 hover:border-[#171B24] hover:bg-[#171B24]"
             >
-              Start a conversation
+              <span className="whitespace-nowrap text-white">
+                Let&apos;s Talk
+              </span>
 
-              <ArrowRight
-                size={19}
-                className="text-white transition-all duration-300 group-hover:translate-x-1 group-hover:text-[#171B24]"
-              />
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-[#F07845] transition-transform duration-300 group-hover:rotate-45">
+                <ArrowUpRight size={19} />
+              </span>
             </Link>
-
-            <p className="mt-7 text-[9px] uppercase tracking-[0.2em] text-[#737987]">
-              Independent thinking. Purposeful creation.
-            </p>
           </motion.nav>
         )}
       </AnimatePresence>
-    </header>
+    </>
   );
 }
